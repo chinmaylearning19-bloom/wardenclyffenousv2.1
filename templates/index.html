@@ -3,120 +3,105 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>WARDENCLYFFE NOUS v2.1 — Four-Plane Dual-Track AI</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<title>Wardenclyffe NOUS v2.1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --bg:#07080d;--panel:rgba(14,16,24,0.84);--card:rgba(20,23,34,0.88);
-  --border:rgba(255,255,255,0.08);--cyan:#00e5c3;--blue:#4ea8ff;
-  --gold:#ffbe0b;--red:#ff335c;--green:#06d6a0;--text:#f3f4f6;--sub:#a1a7b8;--muted:#6e7588;
-  --sans:'Outfit',sans-serif;--mono:'Space Mono',monospace;
+  --bg:#0b0e14;--panel:#111622;--card:#171d2b;--border:rgba(255,255,255,0.09);
+  --cyan:#14d8b4;--blue:#58a6ff;--amber:#f5b700;--red:#ff5c7c;
+  --text:#eef2f7;--sub:#9aa5b8;--muted:#687387;
+  --sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);height:100vh;overflow:hidden;display:flex}
-.sidebar{width:340px;min-width:320px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto}
-.sb-head{padding:18px;border-bottom:1px solid var(--border)}
-.brand{font-size:16px;font-weight:800;letter-spacing:1.2px;display:flex;align-items:center;gap:8px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
-.subbrand{font-family:var(--mono);font-size:10px;color:var(--sub);margin-top:4px}
-.sb-body{padding:14px;display:flex;flex-direction:column;gap:12px;flex:1}
+.sidebar{width:310px;min-width:290px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;padding:16px;gap:12px}
+.brand{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--cyan)}
+.subbrand{font-family:var(--mono);font-size:11px;color:var(--sub);margin-top:3px}
 .box{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px}
-.box-title{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--sub);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
-.row{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:5px;gap:8px}
+.box-title{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--sub);margin-bottom:8px;display:flex;justify-content:space-between}
+.row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;gap:8px}
 .mono{font-family:var(--mono);font-size:11px}
-.bar-wrap{margin-bottom:6px}
+.bar-wrap{margin-bottom:7px}
 .bar-lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--sub);margin-bottom:2px}
-.track{height:6px;background:rgba(255,255,255,0.07);border-radius:3px;overflow:hidden}
-.fill-sci{height:100%;background:var(--cyan);transition:width .4s}
-.fill-gen{height:100%;background:var(--blue);transition:width .4s}
-.disclaimer{font-size:10px;color:var(--muted);line-height:1.35;margin-top:6px;border-top:1px dashed var(--border);padding-top:6px}
-.btn{background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;transition:.2s}
-.btn:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2)}
-.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.track{height:6px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden}
+.fill-sci{height:100%;background:var(--cyan);transition:width .35s}
+.fill-gen{height:100%;background:var(--blue);transition:width .35s}
+.btn{background:rgba(255,255,255,0.06);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;text-align:left;transition:.15s}
+.btn:hover{background:rgba(255,255,255,0.12)}
+.sample-list{display:flex;flex-direction:column;gap:6px}
 .main{flex:1;display:flex;flex-direction:column;min-width:0}
-.topbar{padding:14px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(10,12,18,0.8)}
-.pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.pill{font-family:var(--mono);font-size:10px;padding:4px 9px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,0.04)}
-.pill.cyan{border-color:rgba(0,229,195,0.4);color:var(--cyan)}
-.pill.blue{border-color:rgba(78,168,255,0.4);color:var(--blue)}
-.pill.gold{border-color:rgba(255,190,11,0.4);color:var(--gold)}
-.controls-bar{display:flex;gap:8px;align-items:center}
-select{background:#121520;color:var(--text);border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-size:11px;font-family:var(--sans)}
-.messages{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:16px}
-.msg-user{align-self:flex-end;max-width:70%;background:linear-gradient(135deg,rgba(0,229,195,0.14),rgba(78,168,255,0.14));border:1px solid rgba(0,229,195,0.3);border-radius:14px 14px 3px 14px;padding:12px 16px;font-size:13.5px;line-height:1.5}
-.msg-bot{align-self:flex-start;width:100%;max-width:920px;background:var(--card);border:1px solid var(--border);border-radius:3px 14px 14px 14px;overflow:hidden}
-.bot-head{padding:10px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,0.02)}
-.bot-body{padding:16px;font-size:13.5px;line-height:1.65;white-space:pre-wrap}
-.bot-foot{padding:10px 16px;border-top:1px solid var(--border);background:rgba(0,0,0,0.22);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px}
-.fb-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.fb-group label{font-family:var(--mono);font-size:10px;color:var(--sub)}
-.input-bar{padding:14px 22px;border-top:1px solid var(--border);display:flex;gap:10px;background:rgba(10,12,18,0.9)}
-.input-bar input{flex:1;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-size:13.5px;font-family:var(--sans);outline:none}
+.topbar{padding:12px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel)}
+.status-pill{font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid var(--border);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.status-ok{border-color:rgba(20,216,180,0.45);color:var(--cyan);background:rgba(20,216,180,0.08)}
+.status-warn{border-color:rgba(245,183,0,0.5);color:var(--amber);background:rgba(245,183,0,0.1)}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.controls label{font-size:12px;color:var(--sub)}
+select{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px;font-family:var(--sans)}
+.messages{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+.msg-user{align-self:flex-end;max-width:72%;background:rgba(88,166,255,0.14);border:1px solid rgba(88,166,255,0.3);border-radius:14px 14px 3px 14px;padding:11px 15px;font-size:14px;line-height:1.5}
+.msg-bot{align-self:flex-start;width:100%;max-width:860px;background:var(--card);border:1px solid var(--border);border-radius:3px 14px 14px 14px;overflow:hidden}
+.bot-head{padding:9px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,0.02)}
+.tag{font-family:var(--mono);font-size:10.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--border)}
+.tag-sci{border-color:rgba(20,216,180,0.4);color:var(--cyan)}
+.tag-gen{border-color:rgba(88,166,255,0.4);color:var(--blue)}
+.tag-mix{border-color:rgba(245,183,0,0.4);color:var(--amber)}
+.bot-body{padding:15px;font-size:14px;line-height:1.65;white-space:pre-wrap}
+.bot-body strong{color:#fff}
+.bot-body code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,0.07);padding:1px 5px;border-radius:4px}
+.bot-foot{padding:8px 14px;border-top:1px solid var(--border);background:rgba(0,0,0,0.18);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--sub)}
+.fb-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.input-bar{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:10px;background:var(--panel)}
+.input-bar input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-size:14px;font-family:var(--sans);outline:none}
 .input-bar input:focus{border-color:var(--cyan)}
-.send-btn{background:var(--cyan);color:#061210;border:none;border-radius:10px;padding:0 18px;font-weight:700;cursor:pointer;font-size:13px}
-.drawer{position:fixed;right:0;top:0;bottom:0;width:440px;max-width:95vw;background:#0d1018;border-left:1px solid var(--border);z-index:40;display:none;flex-direction:column}
-.drawer.open{display:flex}
-.drawer-head{padding:16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
-.drawer-body{padding:16px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:12px;font-size:12px}
-.fact-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px}
+.send-btn{background:var(--cyan);color:#061310;border:none;border-radius:10px;padding:0 20px;font-weight:700;cursor:pointer;font-size:14px}
+.send-btn:disabled{opacity:.5;cursor:wait}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.65);display:none;align-items:center;justify-content:center;z-index:50}
+.modal-bg.open{display:flex}
+.modal{width:460px;max-width:92vw;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.modal input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--text);font-family:var(--mono);font-size:12px}
 </style>
 </head>
 <body>
 <aside class="sidebar">
-  <div class="sb-head">
-    <div class="brand"><span class="dot"></span> WARDENCLYFFE NOUS v2.1</div>
-    <div class="subbrand">Four-Plane Dual-Track | gemini-4-hydrogen</div>
+  <div>
+    <div class="brand"><span class="dot"></span> Wardenclyffe NOUS v2.1</div>
+    <div class="subbrand">Dual-Track AI · gemini-4-hydrogen</div>
   </div>
-  <div class="sb-body">
-    <div class="box">
-      <div class="box-title"><span>Plane 1 · Domain &amp; Clock</span><span id="domainBadge" class="mono">READY</span></div>
-      <div class="row"><span>Policy Path</span><span id="policyPath" class="mono">—</span></div>
-      <div class="row"><span>Thinking Level</span><span id="thinkingLvl" class="mono">HIGH</span></div>
-      <div class="row"><span>Epistemic Energy Eₙ</span><span id="epEnergy" class="mono">1.0e-8</span></div>
-      <div class="row"><span>Plasticity ηₙ</span><span id="epPlasticity" class="mono">—</span></div>
-      <div class="row"><span>Inference Mode</span><span id="epMode" class="mono">STANDARD</span></div>
-      <div class="disclaimer">Heuristic note: Epistemic Clock (Eₙ, Δtₙ, ηₙ) &amp; 14.23-bit threshold are internal scheduling analogies, not established physical limits on LLM cognition.</div>
-    </div>
 
-    <div class="box">
-      <div class="box-title"><span>Isolated TS Routers</span><span class="mono">NO CROSS-LEAK</span></div>
-      <div style="font-size:10px;color:var(--cyan);font-family:var(--mono);margin-bottom:4px">SCIENTIFIC ROUTER</div>
-      <div id="sciBars"></div>
-      <div style="font-size:10px;color:var(--blue);font-family:var(--mono);margin:8px 0 4px">GENERALISED ROUTER</div>
-      <div id="genBars"></div>
-    </div>
+  <div class="box">
+    <div class="box-title"><span>Last Query Routing</span><span id="domainBadge" class="mono">READY</span></div>
+    <div class="row"><span>Policy Path</span><span id="policyPath" class="mono">—</span></div>
+    <div class="row"><span>Thinking Level</span><span id="thinkingLvl" class="mono">HIGH</span></div>
+    <div class="row"><span>Groundedness (G)</span><span id="gScore" class="mono">—</span></div>
+  </div>
 
-    <div class="box">
-      <div class="box-title"><span>9-Step Snapshot Engine</span><span class="mono">PRESERVED</span></div>
-      <div class="btn-grid">
-        <button class="btn" onclick="runSim('kepler')">Run Kepler</button>
-        <button class="btn" onclick="runSim('pendulum')">Run Pendulum</button>
-        <button class="btn" onclick="runSim('collision')">Run Collision</button>
-        <button class="btn" onclick="runSim('solar_system')">Solar System</button>
-      </div>
-    </div>
+  <div class="box">
+    <div class="box-title"><span>Thompson Sampling Routers</span></div>
+    <div style="font-size:10px;color:var(--cyan);font-family:var(--mono);margin-bottom:4px">SCIENTIFIC ROUTER</div>
+    <div id="sciBars"></div>
+    <div style="font-size:10px;color:var(--blue);font-family:var(--mono);margin:8px 0 4px">GENERALISED ROUTER</div>
+    <div id="genBars"></div>
+  </div>
 
-    <div class="box">
-      <div class="box-title"><span>3-Layer Knowledge &amp; Audit</span></div>
-      <div class="row"><span>Layer 1 (Immutable)</span><span id="l1Status" class="mono">14 LOCKED</span></div>
-      <div class="row"><span>SessionKG Nodes/Edges</span><span id="kgStats" class="mono">0 / 0</span></div>
-      <div class="btn-grid" style="margin-top:8px">
-        <button class="btn" onclick="openDrawer()">Inspect Layers</button>
-        <button class="btn" onclick="resetAll()">Reset Session</button>
-      </div>
+  <div class="box">
+    <div class="box-title"><span>Try a Query</span></div>
+    <div class="sample-list">
+      <button class="btn" onclick="usePrompt('What is the Margolus-Levitin bound?')">Scientific (Symbolic): Margolus-Levitin bound</button>
+      <button class="btn" onclick="usePrompt('Explain phase space to me')">Scientific (Feynman Style): Explain phase space</button>
+      <button class="btn" onclick="usePrompt('Draft 3 bullet points for a project update email')">Generalised (Plain English): Draft email bullets</button>
+      <button class="btn" onclick="usePrompt('Compare the physics of battery energy density with the market implications')">Mixed (Dual-Track): Battery physics + market</button>
     </div>
   </div>
+
+  <button class="btn" style="text-align:center" onclick="resetChat()">Reset Conversation</button>
 </aside>
 
 <main class="main">
   <header class="topbar">
-    <div class="pills">
-      <span class="pill cyan">Layer 1: 14 Theorems Read-Only</span>
-      <span class="pill blue">Dual Memory Isolation</span>
-      <span class="pill gold">Q &gt; 0.95 Gate + Indep. Verify</span>
-    </div>
-    <div class="controls-bar">
-      <label for="feynmanSelect" class="mono" style="font-size:11px;color:var(--sub)">Feynman Level:</label>
+    <button id="llmStatusPill" class="status-pill status-warn" onclick="openKeyModal()">Checking Gemini 4 Hydrogen...</button>
+    <div class="controls">
+      <label for="feynmanSelect"><strong>Feynman Style</strong> <em>(for Scientific queries only)</em>:</label>
       <select id="feynmanSelect">
         <option value="1">Level 1 — Intuitive</option>
         <option value="2" selected>Level 2 — Conceptual + Math (Default)</option>
@@ -129,34 +114,52 @@ select{background:#121520;color:var(--text);border:1px solid var(--border);borde
   <section id="messages" class="messages">
     <div class="msg-bot">
       <div class="bot-head">
-        <span class="mono">SYSTEM · FOUR-PLANE ORCHESTRATOR</span>
-        <span class="pill cyan">SCIENTIFIC + GENERALISED + MIXED + UNCERTAIN</span>
+        <span class="tag tag-sci">DUAL-TRACK ASSISTANT</span>
+        <span class="mono" style="font-size:11px;color:var(--sub)">14 Protected Physics Theorems + Gemini 4 Hydrogen</span>
       </div>
-      <div class="bot-body">Welcome to <strong>Wardenclyffe NOUS v2.1</strong>.
-Ask a physics or scientific question (Feynman Levels 1–4, default Level 2), a general plain-English task, or a mixed question (e.g., "Compare the physics of battery energy density with the market implications").
-You can also inspect Layer 1 (14 immutable theorems), Layer 2A/2B promotions, and submit optional 1–5 ratings (O/A/U) on any answer.</div>
+      <div class="bot-body">Ask anything!
+• <strong>Scientific queries</strong> automatically use <strong>Feynman Style (Levels 1–4, default Level 2)</strong> and check our 14 protected physics theorems.
+• <strong>General queries</strong> respond in clear, direct <strong>Plain English</strong>.
+• <strong>Mixed queries</strong> split scientific and general parts cleanly.
+
+If the top-left badge says an API key is needed, click it to enter your Gemini Hydrogen API key (or add <code>GEMINI_API_KEY</code> in Vercel Environment Variables).</div>
     </div>
   </section>
 
   <form class="input-bar" onsubmit="sendQuery(event)">
-    <input id="queryInput" type="text" placeholder="Ask a physics derivation, run a simulation, draft plain-English text, or ask a mixed question..." autocomplete="off"/>
-    <button class="send-btn" type="submit">Send</button>
+    <input id="queryInput" type="text" placeholder="Ask a scientific question, a general question, or a mixed question..." autocomplete="off"/>
+    <button id="sendBtn" class="send-btn" type="submit">Send</button>
   </form>
 </main>
 
-<aside id="drawer" class="drawer" aria-label="Knowledge Curation Inspector">
-  <div class="drawer-head">
-    <strong class="mono">3-LAYER KNOWLEDGE &amp; AUDIT</strong>
-    <button class="btn" onclick="closeDrawer()">Close</button>
+<div id="keyModal" class="modal-bg">
+  <div class="modal">
+    <strong>Gemini 4 Hydrogen API Key</strong>
+    <p style="font-size:12.5px;color:var(--sub);line-height:1.45">
+      Paste your Gemini Hydrogen API key for this browser session (sent via <code>X-Gemini-Api-Key</code> header, never saved to GitHub), or set <code>GEMINI_API_KEY</code> in Vercel Project Settings.
+    </p>
+    <input id="apiKeyInput" type="password" placeholder="AIza..."/>
+    <div id="keyCheckMsg" class="mono" style="font-size:11px;color:var(--sub)"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" onclick="closeKeyModal()">Close</button>
+      <button class="btn" style="background:var(--cyan);color:#061310;font-weight:700" onclick="saveAndTestKey()">Save &amp; Test</button>
+    </div>
   </div>
-  <div id="drawerBody" class="drawer-body">Loading...</div>
-</aside>
+</div>
 
 <script>
 const messagesEl = document.getElementById('messages');
 
-function renderBars(containerId, stats, cls) {
-  const el = document.getElementById(containerId);
+function getStoredKey() { return sessionStorage.getItem('gemini_hydrogen_api_key') || ''; }
+function keyHeaders() {
+  const h = {'Content-Type': 'application/json'};
+  const k = getStoredKey();
+  if (k) h['X-Gemini-Api-Key'] = k;
+  return h;
+}
+
+function renderBars(id, stats, cls) {
+  const el = document.getElementById(id);
   if (!stats) return;
   el.innerHTML = Object.entries(stats).map(([arm, s]) => `
     <div class="bar-wrap">
@@ -166,13 +169,45 @@ function renderBars(containerId, stats, cls) {
   `).join('');
 }
 
-async function refreshTelemetry() {
-  const res = await fetch('/api/telemetry');
-  const data = await res.json();
-  renderBars('sciBars', data.route_stats.scientific_router, 'fill-sci');
-  renderBars('genBars', data.route_stats.general_router, 'fill-gen');
-  document.getElementById('l1Status').textContent = `${data.layer1_integrity.count} ${data.layer1_integrity.intact ? 'LOCKED' : 'ALERT'}`;
-  document.getElementById('kgStats').textContent = `${data.kg_stats.node_count} / ${data.kg_stats.edge_count}`;
+async function checkHealth() {
+  const pill = document.getElementById('llmStatusPill');
+  try {
+    const res = await fetch('/api/health', {headers: keyHeaders()});
+    const data = await res.json();
+    if (data.connected) {
+      pill.className = 'status-pill status-ok';
+      pill.textContent = `LLM Connected: ${data.model_id}`;
+    } else {
+      pill.className = 'status-pill status-warn';
+      pill.textContent = data.status === 'api_key_missing'
+        ? 'API Key Needed — Click to Set'
+        : `LLM Issue (${data.status}) — Click to Check`;
+      pill.title = data.message || '';
+    }
+    const tel = await (await fetch('/api/telemetry')).json();
+    renderBars('sciBars', tel.route_stats.scientific_router, 'fill-sci');
+    renderBars('genBars', tel.route_stats.general_router, 'fill-gen');
+  } catch (e) {
+    pill.className = 'status-pill status-warn';
+    pill.textContent = 'Health Check Failed';
+  }
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function formatSimpleMarkdown(text) {
+  let html = escapeHtml(text || '');
+  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+  html = html.replace(/^### (.+)$/gm, '<div style="font-weight:700;margin-top:8px;color:#fff">$1</div>');
+  return html;
+}
+
+function usePrompt(text) {
+  document.getElementById('queryInput').value = text;
+  document.getElementById('queryInput').focus();
 }
 
 function appendUser(text) {
@@ -186,34 +221,36 @@ function appendUser(text) {
 function appendBot(data) {
   const d = document.createElement('div');
   d.className = 'msg-bot';
-  const q = data.quality || {};
-  const v = data.verification || {};
   const cls = data.classification || {};
+  const domain = cls.domain || 'INFO';
+  const tagCls = domain === 'SCIENTIFIC' ? 'tag-sci' : domain === 'MIXED' ? 'tag-mix' : 'tag-gen';
+  const styleLabel = data.feynman_applies
+    ? `Feynman Style L${data.feynman_level} (Scientific)`
+    : (domain === 'UNCERTAIN' ? 'Clarification' : 'Plain English (General)');
   const rid = data.response_id;
-  const qLabel = q.is_provisional ? `Q(prov)=${q.Q_provisional}` : `Q(final)=${q.Q_final}`;
+  const v = data.verification || {};
 
   d.innerHTML = `
     <div class="bot-head">
-      <div class="pills">
-        <span class="pill cyan">${cls.domain || 'INFO'} (conf=${cls.confidence ?? '—'})</span>
-        <span class="pill blue">${data.policy_path || data.route}</span>
-        ${data.feynman_level ? `<span class="pill gold">Feynman L${data.feynman_level}</span>` : ''}
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="tag ${tagCls}">${domain}</span>
+        <span class="tag">${styleLabel}</span>
+        <span class="tag">${data.policy_path || ''}</span>
       </div>
-      <span class="mono" style="font-size:10px;color:var(--sub)">G=${v.groundedness_G ?? '—'} · V=${v.verification_V ?? '—'} · ${qLabel}</span>
+      <span class="mono" style="font-size:11px;color:var(--sub)">G=${v.groundedness_G ?? '—'} · ${data.latency_ms ?? 0}ms</span>
     </div>
-    <div class="bot-body"></div>
+    <div class="bot-body">${formatSimpleMarkdown(data.summary || '')}</div>
     <div class="bot-foot">
-      <div class="fb-group" aria-label="Optional response ratings 1 to 5">
-        <label>Optional Ratings (1-5):</label>
-        <label>O <select id="o_${rid}"><option value="">NULL</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-        <label>A <select id="a_${rid}"><option value="">NULL</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-        <label>U <select id="u_${rid}"><option value="">NULL</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-        <button class="btn" onclick="submitFeedback('${rid}', this)">Submit Ratings</button>
+      <div class="fb-row">
+        <span>Optional rating (1–5):</span>
+        <label>Accuracy <select id="u_${rid}"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label>Clarity <select id="a_${rid}"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label>Originality <select id="o_${rid}"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <button class="btn" onclick="sendFeedback('${rid}', this)">Save</button>
       </div>
-      <span class="mono" style="color:var(--muted)" id="fb_status_${rid}">trace=${data.trace_id}</span>
+      <span id="fb_${rid}" class="mono"></span>
     </div>
   `;
-  d.querySelector('.bot-body').textContent = data.summary || '';
   messagesEl.appendChild(d);
   messagesEl.scrollTop = messagesEl.scrollHeight;
 }
@@ -221,156 +258,96 @@ function appendBot(data) {
 async function sendQuery(e) {
   e.preventDefault();
   const input = document.getElementById('queryInput');
+  const sendBtn = document.getElementById('sendBtn');
   const msg = input.value.trim();
   if (!msg) return;
   input.value = '';
   appendUser(msg);
+  sendBtn.disabled = true;
 
-  const level = parseInt(document.getElementById('feynmanSelect').value, 10);
-  const res = await fetch('/api/chat', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({message: msg, feynman_level: level})
-  });
-  const data = await res.json();
-  appendBot(data);
+  try {
+    const level = parseInt(document.getElementById('feynmanSelect').value, 10);
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: keyHeaders(),
+      body: JSON.stringify({message: msg, feynman_level: level})
+    });
+    const data = await res.json();
+    appendBot(data);
 
-  document.getElementById('domainBadge').textContent = data.classification?.domain || '—';
-  document.getElementById('policyPath').textContent = data.policy_path || '—';
-  if (data.model_telemetry) {
-    document.getElementById('thinkingLvl').textContent = data.model_telemetry.thinking_level || 'HIGH';
-  }
-  if (data.physics) {
-    document.getElementById('epEnergy').textContent = data.physics.epistemic_energy;
-    document.getElementById('epPlasticity').textContent = data.physics.conceptual_plasticity;
-    document.getElementById('epMode').textContent = data.physics.inference_mode;
-  }
-  if (data.route_stats) {
-    renderBars('sciBars', data.route_stats.scientific_router, 'fill-sci');
-    renderBars('genBars', data.route_stats.general_router, 'fill-gen');
-  }
-  if (data.kg_stats) {
-    document.getElementById('kgStats').textContent = `${data.kg_stats.node_count} / ${data.kg_stats.edge_count}`;
+    document.getElementById('domainBadge').textContent = data.classification?.domain || '—';
+    document.getElementById('policyPath').textContent = data.policy_path || '—';
+    document.getElementById('thinkingLvl').textContent = data.model_telemetry?.thinking_level || 'HIGH';
+    document.getElementById('gScore').textContent = data.verification?.groundedness_G ?? '—';
+    if (data.route_stats) {
+      renderBars('sciBars', data.route_stats.scientific_router, 'fill-sci');
+      renderBars('genBars', data.route_stats.general_router, 'fill-gen');
+    }
+    if (data.llm_error) {
+      document.getElementById('llmStatusPill').className = 'status-pill status-warn';
+      document.getElementById('llmStatusPill').textContent = 'LLM Error — Click to Check Key';
+    }
+  } finally {
+    sendBtn.disabled = false;
   }
 }
 
-async function submitFeedback(rid, btn) {
-  const o = document.getElementById(`o_${rid}`).value;
-  const a = document.getElementById(`a_${rid}`).value;
+async function sendFeedback(rid, btn) {
   const u = document.getElementById(`u_${rid}`).value;
-  const payload = {
-    response_id: rid,
-    originality: o ? parseInt(o, 10) : null,
-    articulation: a ? parseInt(a, 10) : null,
-    perceived_accuracy: u ? parseInt(u, 10) : null
-  };
+  const a = document.getElementById(`a_${rid}`).value;
+  const o = document.getElementById(`o_${rid}`).value;
   const res = await fetch('/api/feedback', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify(payload)
+    body: JSON.stringify({
+      response_id: rid,
+      perceived_accuracy: u ? parseInt(u, 10) : null,
+      articulation: a ? parseInt(a, 10) : null,
+      originality: o ? parseInt(o, 10) : null
+    })
   });
   const data = await res.json();
-  const statusEl = document.getElementById(`fb_status_${rid}`);
   if (data.quality) {
-    const q = data.quality;
-    statusEl.textContent = q.is_provisional
-      ? `Saved (Q_prov=${q.Q_provisional}, missing kept NULL)`
-      : `Saved (Q_final=${q.Q_final})`;
+    document.getElementById(`fb_${rid}`).textContent = data.quality.is_provisional
+      ? `Q(prov)=${data.quality.Q_provisional}`
+      : `Q(final)=${data.quality.Q_final}`;
     renderBars('sciBars', data.route_stats.scientific_router, 'fill-sci');
     renderBars('genBars', data.route_stats.general_router, 'fill-gen');
     btn.disabled = true;
   }
 }
 
-async function runSim(preset) {
-  appendUser(`Run 9-step Snapshot Engine preset: ${preset}`);
-  const res = await fetch('/api/simulate', {
+function openKeyModal() {
+  document.getElementById('apiKeyInput').value = getStoredKey();
+  document.getElementById('keyCheckMsg').textContent = '';
+  document.getElementById('keyModal').classList.add('open');
+}
+function closeKeyModal() { document.getElementById('keyModal').classList.remove('open'); }
+
+async function saveAndTestKey() {
+  const k = document.getElementById('apiKeyInput').value.trim();
+  const msgEl = document.getElementById('keyCheckMsg');
+  if (k) sessionStorage.setItem('gemini_hydrogen_api_key', k);
+  else sessionStorage.removeItem('gemini_hydrogen_api_key');
+
+  msgEl.textContent = 'Testing Gemini 4 Hydrogen connection...';
+  const res = await fetch('/api/health', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({preset, n_steps: 50})
+    body: JSON.stringify({api_key: k})
   });
   const data = await res.json();
-  appendBot({
-    classification: {domain: 'SCIENTIFIC', confidence: 1.0},
-    policy_path: 'SCIENTIFIC_SYMBOLIC',
-    feynman_level: parseInt(document.getElementById('feynmanSelect').value, 10),
-    verification: {groundedness_G: 1.0, verification_V: 1.0},
-    quality: {is_provisional: true, Q_provisional: 1.0},
-    response_id: 'sim_' + Date.now(),
-    trace_id: 'snapshot_engine',
-    summary: `Preset '${data.preset}' (${data.steps} steps): ${data.explanation}\nLast telemetry: ${JSON.stringify(data.last_telemetry)}\n${data.heuristic_note}`
-  });
+  msgEl.textContent = data.message;
+  msgEl.style.color = data.connected ? 'var(--cyan)' : 'var(--amber)';
+  await checkHealth();
 }
 
-async function openDrawer() {
-  document.getElementById('drawer').classList.add('open');
-  const [kRes, tRes] = await Promise.all([fetch('/api/knowledge'), fetch('/api/telemetry')]);
-  const k = await kRes.json();
-  const t = await tRes.json();
-  const c = k.curation;
-
-  let html = `
-    <div class="fact-card">
-      <strong>Layer 1 — Immutable Core (${c.layer1_integrity.count} Theorems)</strong>
-      <div class="mono" style="margin-top:4px;color:var(--cyan)">Checksum intact: ${c.layer1_integrity.intact}</div>
-    </div>
-    <div class="fact-card">
-      <strong>Layer 2A — Scientific Pending Verification (${c.layer2a_scientific_pending.length})</strong>
-      ${c.layer2a_scientific_pending.map(f => `
-        <div style="margin-top:8px;border-top:1px solid var(--border);padding-top:6px">
-          <div>${f.canonical_statement}</div>
-          <div class="mono" style="color:var(--gold);margin:4px 0">status=${f.lifecycle_status} · Q=${f.quality_score}</div>
-          <button class="btn" onclick="verifyFact('${f.fact_id}', true)">Independent Verify Pass</button>
-          <button class="btn" onclick="verifyFact('${f.fact_id}', false)">Reject</button>
-        </div>
-      `).join('') || '<div style="color:var(--muted);margin-top:4px">None pending.</div>'}
-    </div>
-    <div class="fact-card">
-      <strong>Layer 2A — Scientific Verified (${c.layer2a_scientific_verified.length})</strong>
-      ${c.layer2a_scientific_verified.map(f => `
-        <div style="margin-top:6px">${f.canonical_statement} <button class="btn" onclick="rollbackFact('${f.fact_id}')">Rollback</button></div>
-      `).join('') || '<div style="color:var(--muted);margin-top:4px">None yet.</div>'}
-    </div>
-    <div class="fact-card">
-      <strong>Layer 2B — General Verified (${c.layer2b_general_verified.length})</strong>
-      ${c.layer2b_general_verified.map(f => `
-        <div style="margin-top:6px">${f.canonical_statement} <button class="btn" onclick="rollbackFact('${f.fact_id}')">Rollback</button></div>
-      `).join('') || '<div style="color:var(--muted);margin-top:4px">None yet.</div>'}
-    </div>
-    <div class="fact-card">
-      <strong>Recent Audit Events (${t.audit_events.length})</strong>
-      ${t.audit_events.slice(-6).reverse().map(ev => `<div class="mono" style="font-size:10px;margin-top:4px">[${ev.event_type}] ${ev.trace_id}</div>`).join('')}
-    </div>
-  `;
-  document.getElementById('drawerBody').innerHTML = html;
-}
-
-function closeDrawer() { document.getElementById('drawer').classList.remove('open'); }
-
-async function verifyFact(factId, passed) {
-  await fetch('/api/knowledge/verify', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({fact_id: factId, passed})
-  });
-  openDrawer();
-}
-
-async function rollbackFact(factId) {
-  await fetch('/api/knowledge/rollback', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({fact_id: factId, reason: 'UI operator rollback'})
-  });
-  openDrawer();
-}
-
-async function resetAll() {
+async function resetChat() {
   await fetch('/api/reset', {method: 'POST'});
   location.reload();
 }
 
-refreshTelemetry();
+checkHealth();
 </script>
 </body>
 </html>

@@ -1,11 +1,5 @@
 """
-app.py — Wardenclyffe NOUS v2.1 Flask Server
-
-Dual-Track, Physics-Grounded Conversational Reasoning Architecture
-  - Four-Plane Orchestration Topology
-  - Gemini 4 Hydrogen (`gemini-4-hydrogen`) Adapter with thinking_level
-  - Isolated Scientific & Generalised Thompson Sampling Routers
-  - Preserved 14 Immutable Theorems + 9-Step Snapshot Engine + SessionKG
+app.py — Wardenclyffe NOUS v2.1 Flask Server (Simplified Dual-Track Architecture)
 """
 from __future__ import annotations
 
@@ -20,8 +14,8 @@ if ROOT_DIR not in sys.path:
 
 load_dotenv(os.path.join(ROOT_DIR, ".env"))
 
-from nous_v21.conversation_manager import WardenclyffeOrchestrator
-from nous_v21.layer1_theorems import LAYER1_STORE, SYMBOLIC_FACTS
+from nous_v21.orchestrator import WardenclyffeOrchestrator
+from nous_v21.symbolic_facts import SYMBOLIC_FACTS
 
 
 app = Flask(__name__)
@@ -31,13 +25,19 @@ STATE_DIR = "/tmp/wardenclyffe_v21_state" if os.getenv("VERCEL") else os.path.jo
 _orchestrator = WardenclyffeOrchestrator(state_dir=STATE_DIR)
 
 
-def get_orchestrator() -> WardenclyffeOrchestrator:
-    return _orchestrator
-
-
 @app.route("/")
 def index():
     return render_template("index.html")
+
+
+@app.route("/api/health", methods=["GET", "POST"])
+def health():
+    override_key = (request.headers.get("X-Gemini-Api-Key") or "").strip() or None
+    if request.method == "POST":
+        body = request.get_json(force=True, silent=True) or {}
+        override_key = (body.get("api_key") or override_key or "").strip() or None
+    status = _orchestrator.hydrogen.check_connection(override_key=override_key)
+    return jsonify(status)
 
 
 @app.route("/api/chat", methods=["POST"])
@@ -52,7 +52,12 @@ def chat():
             feynman_level = int(feynman_level)
         except (TypeError, ValueError):
             feynman_level = None
-    result = _orchestrator.handle_request(query=query, requested_feynman_level=feynman_level)
+    override_key = (request.headers.get("X-Gemini-Api-Key") or "").strip() or None
+    result = _orchestrator.handle_request(
+        query=query,
+        requested_feynman_level=feynman_level,
+        api_key_override=override_key,
+    )
     return jsonify(result)
 
 
@@ -63,7 +68,7 @@ def submit_feedback():
     if not response_id:
         return jsonify({"error": "response_id is required"}), 400
     try:
-        rec = _orchestrator.feedback.record_feedback(
+        tq = _orchestrator.record_feedback(
             response_id=response_id,
             originality=body.get("originality"),
             articulation=body.get("articulation"),
@@ -71,7 +76,7 @@ def submit_feedback():
         )
         return jsonify({
             "status": "ok",
-            "quality": rec.to_dict(),
+            "quality": tq.to_dict(),
             "route_stats": _orchestrator.router.get_all_stats(),
         })
     except KeyError as e:
@@ -80,67 +85,10 @@ def submit_feedback():
         return jsonify({"error": str(e)}), 400
 
 
-@app.route("/api/simulate", methods=["POST"])
-def run_simulation():
-    body = request.get_json(force=True, silent=True) or {}
-    preset = str(body.get("preset", "kepler")).strip()
-    n_steps = min(max(int(body.get("n_steps", 50)), 1), 1000)
-    alpha = float(body.get("alpha", 1.0))
-    res = _orchestrator.physics_adapter.run_simulation_preset(preset=preset, n_steps=n_steps, alpha=alpha)
-    if "error" in res:
-        return jsonify(res), 400
-    return jsonify(res)
-
-
-@app.route("/api/knowledge", methods=["GET"])
-def get_knowledge():
-    return jsonify({
-        "curation": _orchestrator.curation.get_snapshot(),
-        "session_kg": _orchestrator.session_kg.snapshot(),
-        "scientific_memory": _orchestrator.sci_memory.retrieve_context(),
-        "generalised_memory": _orchestrator.gen_memory.retrieve_context(),
-    })
-
-
-@app.route("/api/knowledge/verify", methods=["POST"])
-def verify_pending_knowledge():
-    body = request.get_json(force=True, silent=True) or {}
-    fact_id = str(body.get("fact_id", "")).strip()
-    verifier_id = str(body.get("verifier_id", "independent_scientific_reviewer")).strip()
-    passed = bool(body.get("passed", True))
-    notes = str(body.get("notes", "Verified independently against scope, units, and derivation.")).strip()
-    if not fact_id:
-        return jsonify({"error": "fact_id is required"}), 400
-    try:
-        updated = _orchestrator.curation.verify_pending_scientific_fact(
-            fact_id=fact_id,
-            verifier_id=verifier_id,
-            passed=passed,
-            verification_notes=notes,
-        )
-        return jsonify({"status": "ok", "fact": updated})
-    except KeyError as e:
-        return jsonify({"error": str(e)}), 404
-
-
-@app.route("/api/knowledge/rollback", methods=["POST"])
-def rollback_knowledge():
-    body = request.get_json(force=True, silent=True) or {}
-    fact_id = str(body.get("fact_id", "")).strip()
-    reason = str(body.get("reason", "Operator rollback")).strip()
-    if not fact_id:
-        return jsonify({"error": "fact_id is required"}), 400
-    try:
-        updated = _orchestrator.curation.rollback_promotion(fact_id=fact_id, reason=reason)
-        return jsonify({"status": "ok", "fact": updated})
-    except KeyError as e:
-        return jsonify({"error": str(e)}), 404
-
-
 @app.route("/api/facts", methods=["GET"])
-def list_layer1_facts():
+def list_facts():
     return jsonify({
-        "integrity": LAYER1_STORE.verify_integrity(),
+        "count": len(SYMBOLIC_FACTS),
         "theorems": {
             fid: {
                 "id": f.id,
@@ -148,8 +96,6 @@ def list_layer1_facts():
                 "statement": f.statement,
                 "equation_latex": f.equation_latex,
                 "domain": f.domain,
-                "confidence": f.confidence,
-                "lifecycle_status": f.lifecycle_status,
             }
             for fid, f in SYMBOLIC_FACTS.items()
         },
@@ -161,15 +107,10 @@ def get_telemetry():
     return jsonify({
         "version": "wardenclyffe-nous-v2.1",
         "session_id": _orchestrator.session_id,
-        "model": {
-            "active_model_id": _orchestrator.hydrogen.active_model_id,
-            "use_hydrogen_adapter": _orchestrator.hydrogen.config.use_hydrogen_adapter,
-            "rollback_model_id": _orchestrator.hydrogen.config.rollback_model_id,
-        },
+        "model_id": _orchestrator.hydrogen.active_model_id,
+        "has_server_api_key": _orchestrator.hydrogen.has_api_key(),
         "route_stats": _orchestrator.router.get_all_stats(),
-        "layer1_integrity": LAYER1_STORE.verify_integrity(),
-        "kg_stats": _orchestrator.session_kg.metrics(),
-        "audit_events": _orchestrator.audit_logger.list_events(limit=30),
+        "theorem_count": len(SYMBOLIC_FACTS),
     })
 
 
@@ -183,7 +124,7 @@ def reset_session():
 if __name__ == "__main__":
     port = int(os.getenv("PORT", "5070"))
     print("============================================================")
-    print("  WARDENCLYFFE NOUS v2.1  --  Four-Plane Dual-Track AI")
+    print("  WARDENCLYFFE NOUS v2.1  --  Dual-Track Physics Chatbot")
     print(f"  http://127.0.0.1:{port}")
     print("============================================================")
     app.run(debug=False, port=port)
